@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050807">
+  <title>HACKER WEB MONITOR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">⌘</span>
+        <div>
+          <h1>HACKER<span>MONITOR</span></h1>
+          <p>WEB SECURITY TERMINAL v1.0</p>
+        </div>
+      </div>
+      <div class="system-status">
+        <i id="statusDot"></i>
+        <span id="systemStatus">STANDBY</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">NETWORK INTELLIGENCE</p>
+      <h2>WEB MONITOR<span>_</span></h2>
+      <p class="muted">Website availability & response monitor</p>
+    </section>
+
+    <section class="panel">
+      <label for="targetUrl">TARGET WEBSITE</label>
+      <div class="input-wrap">
+        <span>↳</span>
+        <input id="targetUrl" type="url"
+          placeholder="https://example.com"
+          autocomplete="url">
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="start-btn">
+          ▶ START MONITOR
+        </button>
+        <button id="stopBtn" class="stop-btn" disabled>
+          ■ STOP
+        </button>
+      </div>
+
+      <div class="monitor-state">
+        <span>MONITORING ENGINE</span>
+        <span id="engineState" class="off">● OFF</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>HTTP STATUS</p>
+        <strong id="httpStatus">---</strong>
+        <small id="httpLabel">WAITING</small>
+      </div>
+      <div class="stat-card">
+        <p>RESPONSE TIME</p>
+        <strong id="responseTime">---</strong>
+        <small>MILLISECONDS</small>
+      </div>
+      <div class="stat-card">
+        <p>CHECK COUNT</p>
+        <strong id="checkCount">0</strong>
+        <small>TOTAL REQUESTS</small>
+      </div>
+      <div class="stat-card">
+        <p>UPTIME</p>
+        <strong id="uptime">0s</strong>
+        <small>MONITOR SESSION</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h3>TERMINAL LOG</h3>
+        <button id="clearBtn" class="clear-btn">CLEAR</button>
+      </div>
+      <div id="terminal" class="terminal" aria-live="polite">
+        <p class="log-info">[SYSTEM] Terminal initialized.</p>
+        <p class="log-info">[SYSTEM] Waiting for target URL...</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>HACKER WEB MONITOR</span>
+      <span>SAFE MODE ENABLED</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
