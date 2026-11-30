@@ -1,0 +1,270 @@
+
+:root {
+  --bg: #050807;
+  --panel: #0b1210;
+  --green: #00ff88;
+  --dim: #6d9984;
+  --border: #153b2b;
+  --red: #ff4055;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top, #10251b 0%, #050807 55%);
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-height: 100vh;
+}
+
+.app {
+  width: min(100% - 28px, 650px);
+  margin: auto;
+  padding: 24px 0 30px;
+}
+
+.header, .brand, .system-status,
+.controls, .monitor-state,
+.section-heading, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 35px;
+  text-shadow: 0 0 15px var(--green);
+}
+
+h1 {
+  font-size: 17px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+h1 span {
+  color: white;
+}
+
+.brand p, .muted, .eyebrow {
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
+.system-status {
+  gap: 7px;
+  font-size: 10px;
+}
+
+.system-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.system-status i.active {
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.hero {
+  text-align: center;
+  padding: 42px 0 25px;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+}
+
+.hero h2 {
+  font-size: clamp(27px, 8vw, 43px);
+  letter-spacing: 2px;
+  margin: 12px 0;
+  text-shadow: 0 0 18px #00ff8866;
+}
+
+.hero h2 span {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.panel, .stat-card {
+  background: linear-gradient(145deg, #0d1712, #080d0b);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 20px #00ff8808;
+}
+
+label, .monitor-state, .stat-card p,
+.section-heading h3 {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--dim);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: #030705;
+  border-radius: 7px;
+  padding: 0 12px;
+  margin-top: 10px;
+}
+
+.input-wrap span {
+  color: var(--green);
+}
+
+input {
+  min-width: 0;
+  width: 100%;
+  padding: 15px 0;
+  color: white;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+input::placeholder {
+  color: #52665a;
+}
+
+.controls {
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.start-btn, .stop-btn {
+  flex: 1;
+  padding: 14px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid var(--green);
+}
+
+.start-btn {
+  color: #001a0c;
+  background: var(--green);
+  box-shadow: 0 0 15px #00ff8830;
+}
+
+.stop-btn {
+  color: var(--red);
+  border-color: #69202c;
+  background: #180a0d;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.monitor-state {
+  margin-top: 17px;
+}
+
+.on { color: var(--green); }
+.off { color: var(--red); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat-card {
+  margin: 0;
+  padding: 15px;
+}
+
+.stat-card p {
+  margin: 0 0 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 26px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.stat-card small {
+  display: block;
+  margin-top: 7px;
+  font-size: 9px;
+  color: var(--dim);
+}
+
+.section-heading h3 {
+  margin: 0;
+}
+
+.clear-btn {
+  background: transparent;
+  color: var(--dim);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  font-size: 9px;
+}
+
+.terminal {
+  background: #030605;
+  border: 1px solid #14291e;
+  border-radius: 7px;
+  margin-top: 14px;
+  padding: 12px;
+  min-height: 150px;
+  max-height: 260px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.terminal p {
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 3px 0;
+}
+
+.log-info { color: #91a99a; }
+.log-success { color: var(--green); }
+.log-error { color: #ff6578; }
+
+footer {
+  margin-top: 25px;
+  gap: 10px;
+  font-size: 8px;
+  color: #557463;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 360px) {
+  .app { width: calc(100% - 20px); }
+  .panel { padding: 13px; }
+  .stat-card strong { font-size: 22px; }
+}
